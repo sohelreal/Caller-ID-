@@ -229,7 +229,7 @@ fun SetupScreen(
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
                 ) {
                     Text(
-                        text = "No blocked numbers yet. Tap "Block" above or open any caller card to block a number.",
+                        text = "No blocked numbers yet. Tap 'Block' above or open any caller card to block a number.",
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(16.dp)

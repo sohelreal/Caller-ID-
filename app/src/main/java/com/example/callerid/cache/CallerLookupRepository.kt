@@ -35,7 +35,6 @@ class CallerLookupRepository(private val context: Context) {
         val e164 = localGeo.e164Number
         val now = System.currentTimeMillis()
 
-        // 0. Check saved device contacts first (if READ_CONTACTS is granted)
         val hasContactsPerm = ContextCompat.checkSelfPermission(
             context,
             Manifest.permission.READ_CONTACTS
@@ -56,7 +55,6 @@ class CallerLookupRepository(private val context: Context) {
             }
         }
 
-        // 1. Check fresh local Room cache
         val cached = dao.getByNumber(e164)
         if (cached != null && (now - cached.cachedAtMillis) < ttlMillis) {
             return ResolvedCallerProfile(
@@ -70,7 +68,6 @@ class CallerLookupRepository(private val context: Context) {
             )
         }
 
-        // 2. Query backend API with a strict timeout (< 5s CallScreeningService limit)
         val apiResult = withTimeoutOrNull(3200L) {
             try {
                 CallerApiClient.api.lookupNumber(e164)
@@ -86,7 +83,6 @@ class CallerLookupRepository(private val context: Context) {
         val resolvedIsSpam = apiResult?.isSpam ?: false
         val resolvedSpamScore = apiResult?.spamScore ?: 0
 
-        // 3. Save to Room cache
         dao.upsert(
             CallerCacheEntity(
                 e164Number = e164,
