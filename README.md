@@ -5,10 +5,10 @@ An Android Caller ID, spam blocker, location/carrier resolver, dialpad, call log
 ## Building on GitHub
 This repository includes a **GitHub Actions** workflow at `.github/workflows/android-build.yml`.
 - Push this project to a GitHub repository.
-- GitHub Actions automatically compiles the Android app (`./gradlew assembleDebug`) and uploads `app-debug.apk` as a downloadable build artifact.
+- GitHub Actions sets up JDK 17 and Gradle 8.9, compiles the Android app (`gradle assembleDebug`), and uploads `app-debug.apk` as a downloadable build artifact.
 
 ## Project Structure
-- `app/build.gradle.kts` — Android app dependencies (Compose, Room + KSP, Retrofit, `libphonenumber`)
+- `app/build.gradle.kts` — Android app dependencies (Compose, Room + KSP, Retrofit, `libphonenumber`, Material)
 - `app/src/main/AndroidManifest.xml` — Permissions, `CallScreeningService`, `InCallService`, `MainActivity`, `InCallActivity`
 - `app/src/main/res/xml/network_security_config.xml` — Local emulator (`10.0.2.2` / `localhost`) cleartext config + HTTPS default
 - `app/src/main/res/layout/view_caller_overlay.xml` — Floating incoming caller ID card layout
