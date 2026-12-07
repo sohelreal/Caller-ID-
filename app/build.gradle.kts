@@ -59,8 +59,8 @@ dependencies {
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 
-    // Room + KSP
-    val roomVersion = "2.6.1"
+    // Room + KSP (2.7.1 supports Kotlin 2.0 metadata natively)
+    val roomVersion = "2.7.1"
     implementation("androidx.room:room-runtime:$roomVersion")
     implementation("androidx.room:room-ktx:$roomVersion")
     ksp("androidx.room:room-compiler:$roomVersion")
@@ -69,4 +69,6 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation("com.googlecode.libphonenumber:libphonenumber:8.13.45")
+    implementation("com.googlecode.libphonenumber:geocoder:2.226")
+    implementation("com.googlecode.libphonenumber:carrier:1.216")
 }

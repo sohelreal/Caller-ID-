@@ -1,8 +1,8 @@
 package com.example.callerid.location
 
-import com.google.i18n.phonenumbers.PhoneNumberOfflineGeocoder
 import com.google.i18n.phonenumbers.PhoneNumberToCarrierMapper
 import com.google.i18n.phonenumbers.PhoneNumberUtil
+import com.google.i18n.phonenumbers.geocoding.PhoneNumberOfflineGeocoder
 import java.util.Locale
 
 data class NumberLocationInfo(

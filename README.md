@@ -8,7 +8,7 @@ This repository includes a **GitHub Actions** workflow at `.github/workflows/and
 - GitHub Actions sets up JDK 17 and Gradle 8.9, compiles the Android app (`gradle assembleDebug`), and uploads `app-debug.apk` as a downloadable build artifact.
 
 ## Project Structure
-- `app/build.gradle.kts` — Android app dependencies (Compose, Room + KSP, Retrofit, `libphonenumber`, Material)
+- `app/build.gradle.kts` — Android app dependencies (Compose, Room + KSP, Retrofit, `libphonenumber`, `geocoder`, `carrier`, Material)
 - `app/src/main/AndroidManifest.xml` — Permissions, `CallScreeningService`, `InCallService`, `MainActivity`, `InCallActivity`
 - `app/src/main/res/xml/network_security_config.xml` — Local emulator (`10.0.2.2` / `localhost`) cleartext config + HTTPS default
 - `app/src/main/res/layout/view_caller_overlay.xml` — Floating incoming caller ID card layout

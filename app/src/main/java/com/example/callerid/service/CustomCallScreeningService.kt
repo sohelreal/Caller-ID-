@@ -1,5 +1,6 @@
 package com.example.callerid.service
 
+import android.os.Build
 import android.telecom.Call
 import android.telecom.CallScreeningService
 import com.example.callerid.cache.CallerLookupRepository
@@ -16,7 +17,9 @@ class CustomCallScreeningService : CallScreeningService() {
     private val serviceScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
     override fun onScreenCall(callDetails: Call.Details) {
-        if (callDetails.callDirection != Call.Details.DIRECTION_INCOMING) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            callDetails.callDirection != Call.Details.DIRECTION_INCOMING
+        ) {
             respondToCall(callDetails, CallResponse.Builder().build())
             return
         }
@@ -26,13 +29,14 @@ class CustomCallScreeningService : CallScreeningService() {
 
         serviceScope.launch {
             if (repo.isNumberBlocked(phoneNumber)) {
-                val blockResponse = CallResponse.Builder()
+                val blockBuilder = CallResponse.Builder()
                     .setDisallowCall(true)
                     .setRejectCall(true)
-                    .setSkipCallLog(false)
                     .setSkipNotification(true)
-                    .build()
-                respondToCall(callDetails, blockResponse)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    blockBuilder.setSkipCallLog(false)
+                }
+                respondToCall(callDetails, blockBuilder.build())
                 return@launch
             }
 
@@ -43,8 +47,10 @@ class CustomCallScreeningService : CallScreeningService() {
                 responseBuilder
                     .setDisallowCall(true)
                     .setRejectCall(true)
-                    .setSkipCallLog(false)
                     .setSkipNotification(true)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    responseBuilder.setSkipCallLog(false)
+                }
             } else {
                 responseBuilder
                     .setDisallowCall(false)

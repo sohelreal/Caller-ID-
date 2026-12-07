@@ -49,9 +49,11 @@ object CallManager {
 
     fun attachService(service: InCallService?) {
         inCallService = service
+        @Suppress("DEPRECATION")
         service?.callAudioState?.let { updateAudioState(it) }
     }
 
+    @Suppress("DEPRECATION")
     fun updateAudioState(audioState: CallAudioState) {
         _isMuted.value = audioState.isMuted
         _isSpeakerOn.value = audioState.route == CallAudioState.ROUTE_SPEAKER
@@ -98,11 +100,13 @@ object CallManager {
 
     fun toggleSpeaker() {
         val nextSpeaker = !_isSpeakerOn.value
+        @Suppress("DEPRECATION")
         val route = if (nextSpeaker) {
             CallAudioState.ROUTE_SPEAKER
         } else {
             CallAudioState.ROUTE_EARPIECE
         }
+        @Suppress("DEPRECATION")
         inCallService?.setAudioRoute(route)
         _isSpeakerOn.value = nextSpeaker
     }
@@ -115,6 +119,7 @@ class CustomInCallService : InCallService() {
         CallManager.attachService(this)
     }
 
+    @Suppress("DEPRECATION")
     override fun onCallAudioStateChanged(audioState: CallAudioState) {
         super.onCallAudioStateChanged(audioState)
         CallManager.updateAudioState(audioState)
